@@ -132,201 +132,19 @@ function modelMatrix(out: M4, pos: number[], rotX: number, rotY: number): M4 {
 
 /* ------------------------------- geometry -------------------------------- */
 
-type Mesh = { positions: Float32Array; normals: Float32Array; indices: Uint16Array };
 
-function boxMesh(w: number, h: number, d: number): Mesh {
-    const x = w / 2, y = h / 2, z = d / 2;
-    const faces: { n: number[]; v: number[][] }[] = [
-        { n: [0, 0, 1], v: [[-x, -y, z], [x, -y, z], [x, y, z], [-x, y, z]] },
-        { n: [0, 0, -1], v: [[x, -y, -z], [-x, -y, -z], [-x, y, -z], [x, y, -z]] },
-        { n: [1, 0, 0], v: [[x, -y, z], [x, -y, -z], [x, y, -z], [x, y, z]] },
-        { n: [-1, 0, 0], v: [[-x, -y, -z], [-x, -y, z], [-x, y, z], [-x, y, -z]] },
-        { n: [0, 1, 0], v: [[-x, y, z], [x, y, z], [x, y, -z], [-x, y, -z]] },
-        { n: [0, -1, 0], v: [[-x, -y, -z], [x, -y, -z], [x, -y, z], [-x, -y, z]] },
-    ];
-    const positions: number[] = [];
-    const normals: number[] = [];
-    const indices: number[] = [];
-    faces.forEach((f, i) => {
-        f.v.forEach((v) => { positions.push(v[0], v[1], v[2]); normals.push(f.n[0], f.n[1], f.n[2]); });
-        const b = i * 4;
-        indices.push(b, b + 1, b + 2, b, b + 2, b + 3);
-    });
-    return { positions: new Float32Array(positions), normals: new Float32Array(normals), indices: new Uint16Array(indices) };
-}
 
 /** Cylinder along the given axis, centred at the origin. */
-function roundedBoxMesh(w: number, h: number, d: number, radius = 0.1, seg = 5): Mesh {
-    const r = Math.min(radius, w / 2 - 0.001, h / 2 - 0.001, d / 2 - 0.001);
-    const ix = w / 2 - r, iy = h / 2 - r, iz = d / 2 - r;
-    const positions: number[] = [];
-    const normals: number[] = [];
-    const indices: number[] = [];
-    const faces: { axis: 0 | 1 | 2; sign: 1 | -1 }[] = [
-        { axis: 0, sign: 1 }, { axis: 0, sign: -1 },
-        { axis: 1, sign: 1 }, { axis: 1, sign: -1 },
-        { axis: 2, sign: 1 }, { axis: 2, sign: -1 },
-    ];
-    faces.forEach((f) => {
-        const base = positions.length / 3;
-        for (let a = 0; a <= seg; a += 1) {
-            for (let b = 0; b <= seg; b += 1) {
-                const u = (a / seg) * 2 - 1;
-                const v = (b / seg) * 2 - 1;
-                const p = [0, 0, 0];
-                const half = [w / 2, h / 2, d / 2];
-                p[f.axis] = half[f.axis] * f.sign;
-                p[(f.axis + 1) % 3] = u * half[(f.axis + 1) % 3];
-                p[(f.axis + 2) % 3] = v * half[(f.axis + 2) % 3];
-                // project onto the rounded shell
-                const inner = [ix, iy, iz];
-                const q = [
-                    Math.max(-inner[0], Math.min(inner[0], p[0])),
-                    Math.max(-inner[1], Math.min(inner[1], p[1])),
-                    Math.max(-inner[2], Math.min(inner[2], p[2])),
-                ];
-                let nx = p[0] - q[0], ny = p[1] - q[1], nz = p[2] - q[2];
-                const len = Math.hypot(nx, ny, nz) || 1;
-                nx /= len; ny /= len; nz /= len;
-                positions.push(q[0] + nx * r, q[1] + ny * r, q[2] + nz * r);
-                normals.push(nx, ny, nz);
-            }
-        }
-        for (let a = 0; a < seg; a += 1) {
-            for (let b = 0; b < seg; b += 1) {
-                const i0 = base + a * (seg + 1) + b;
-                const i1 = i0 + 1;
-                const i2 = i0 + (seg + 1);
-                const i3 = i2 + 1;
-                if (f.sign > 0) indices.push(i0, i1, i3, i0, i3, i2);
-                else indices.push(i0, i3, i1, i0, i2, i3);
-            }
-        }
-    });
-    return { positions: new Float32Array(positions), normals: new Float32Array(normals), indices: new Uint16Array(indices) };
-}
 
-function cylinderMesh(r: number, h: number, axis: 'x' | 'y' | 'z', segments = 20): Mesh {
-    const positions: number[] = [];
-    const normals: number[] = [];
-    const indices: number[] = [];
-    const half = h / 2;
-    const put = (a: number, b: number, c: number, na: number, nb: number, nc: number) => {
-        if (axis === 'y') { positions.push(a, b, c); normals.push(na, nb, nc); }
-        else if (axis === 'x') { positions.push(b, a, c); normals.push(nb, na, nc); }
-        else { positions.push(a, c, b); normals.push(na, nc, nb); }
-    };
-    for (let i = 0; i < segments; i += 1) {
-        const a0 = (i / segments) * Math.PI * 2;
-        const a1 = ((i + 1) / segments) * Math.PI * 2;
-        const c0 = Math.cos(a0), s0 = Math.sin(a0), c1 = Math.cos(a1), s1 = Math.sin(a1);
-        const base = positions.length / 3;
-        put(c0 * r, -half, s0 * r, c0, 0, s0);
-        put(c1 * r, -half, s1 * r, c1, 0, s1);
-        put(c1 * r, half, s1 * r, c1, 0, s1);
-        put(c0 * r, half, s0 * r, c0, 0, s0);
-        indices.push(base, base + 1, base + 2, base, base + 2, base + 3);
-    }
-    // caps
-    [1, -1].forEach((sign) => {
-        const center = positions.length / 3;
-        put(0, sign * half, 0, 0, sign, 0);
-        for (let i = 0; i <= segments; i += 1) {
-            const a = (i / segments) * Math.PI * 2;
-            put(Math.cos(a) * r, sign * half, Math.sin(a) * r, 0, sign, 0);
-        }
-        for (let i = 0; i < segments; i += 1) {
-            if (sign > 0) indices.push(center, center + 1 + i, center + 2 + i);
-            else indices.push(center, center + 2 + i, center + 1 + i);
-        }
-    });
-    return { positions: new Float32Array(positions), normals: new Float32Array(normals), indices: new Uint16Array(indices) };
-}
 
-type Part = {
-    id: AssemblyId;
-    mesh: Mesh;
-    base: number[];
-    explode: number[];
-    color: number[];
-    metal?: number;
-    rough?: number;
-    aniso?: number;
-    rotX?: number;
-    rotY?: number;
-    spin?: 'crank' | 'piston' | null;
-    phase?: number;
-};
 
 /* --- material palette -------------------------------------------------------
    Colours are linear-ish base colours; metal/rough/aniso drive the PBR shader.
    Cast iron is dark and slightly rough, machined aluminium is brighter with a
    low roughness and strong anisotropy along the machined direction, anodised
    covers are dark with a soft sheen, and the store reds/blues stay as accents. */
-const IRON: number[] = [0.105, 0.112, 0.130];
-const ALU: number[] = [0.185, 0.196, 0.220];
-const DARK: number[] = [0.030, 0.036, 0.055];
-const RED: number[] = [0.42, 0.032, 0.052];
-const PIPE: number[] = [0.115, 0.098, 0.088];
 
-const MAT: Record<string, number[]> = {
-    //            metal  rough  aniso
-    block: [0.92, 0.58, 0.28],   // cast iron block
-    head: [0.94, 0.30, 0.55],    // machined aluminium head
-    valveCover: [0.72, 0.26, 0.12], // dark anodised cover
-    sump: [0.80, 0.46, 0.18],    // pressed steel sump
-    pistons: [0.96, 0.20, 0.62], // polished piston crowns and rods
-    crank: [0.98, 0.17, 0.70],   // ground crankshaft journals
-    flywheel: [0.95, 0.28, 0.75],// machined flywheel face
-    timing: [0.68, 0.40, 0.10],  // timing cover
-    waterPump: [0.86, 0.34, 0.22],
-    intake: [0.90, 0.28, 0.45],  // cast aluminium manifold
-    exhaust: [0.74, 0.60, 0.20], // heat-stained steel
-};
 
-function buildParts(): Part[] {
-    const parts: Part[] = [];
-    const add = (p: Part) => parts.push(p);
-
-    add({ id: 'block', mesh: roundedBoxMesh(4.2, 2.1, 2.0, 0.16), base: [0, 0.1, 0], explode: [0, 0, 0], color: IRON });
-    add({ id: 'head', mesh: roundedBoxMesh(4.2, 0.55, 1.95, 0.10), base: [0, 1.45, 0], explode: [0, 1.5, 0], color: ALU });
-    add({ id: 'valveCover', mesh: roundedBoxMesh(3.7, 0.5, 1.7, 0.12), base: [0, 2.0, 0], explode: [0, 3.0, 0], color: DARK });
-    add({ id: 'sump', mesh: roundedBoxMesh(3.5, 0.75, 1.7, 0.14), base: [0, -1.35, 0], explode: [0, -2.1, 0], color: DARK });
-
-    for (let i = 0; i < 4; i += 1) {
-        const x = -1.5 + i;
-        add({ id: 'pistons', mesh: cylinderMesh(0.34, 0.72, 'y'), base: [x, 0.75, 0], explode: [0, 0.9, 0], color: ALU, spin: 'piston', phase: i * 0.9 });
-        add({ id: 'pistons', mesh: cylinderMesh(0.07, 0.85, 'y'), base: [x, 0.2, 0], explode: [0, 0.35, 0], color: IRON, spin: 'piston', phase: i * 0.9 });
-    }
-    add({ id: 'crank', mesh: cylinderMesh(0.22, 4.1, 'x'), base: [0, -0.55, 0], explode: [0, -0.9, 0], color: IRON, spin: 'crank' });
-    for (let i = 0; i < 4; i += 1) {
-        add({ id: 'crank', mesh: cylinderMesh(0.3, 0.24, 'x'), base: [-1.5 + i, -0.55, 0.28], explode: [0, -0.9, 0.3], color: IRON, spin: 'crank' });
-    }
-    add({ id: 'flywheel', mesh: cylinderMesh(0.85, 0.22, 'x'), base: [2.35, -0.5, 0], explode: [1.6, -0.4, 0], color: IRON, spin: 'crank' });
-    add({ id: 'timing', mesh: roundedBoxMesh(0.28, 2.2, 1.95, 0.08), base: [-2.2, 0.2, 0], explode: [-2.0, 0.1, 0], color: DARK });
-    add({ id: 'waterPump', mesh: cylinderMesh(0.46, 0.42, 'x'), base: [-1.65, -0.35, 0.75], explode: [-1.3, -0.9, 1.0], color: ALU });
-
-    // intake manifold: plenum plus four runners
-    add({ id: 'intake', mesh: roundedBoxMesh(3.2, 0.42, 0.6, 0.14), base: [0, 2.35, -0.85], explode: [0, 2.2, -1.4], color: ALU });
-    for (let i = 0; i < 4; i += 1) {
-        add({ id: 'intake', mesh: cylinderMesh(0.14, 0.75, 'z'), base: [-1.5 + i, 2.15, -0.4], explode: [0, 1.9, -1.1], color: ALU, rotX: Math.PI / 2 });
-    }
-    // exhaust manifold: rail plus runners on the far side
-    add({ id: 'exhaust', mesh: roundedBoxMesh(3.2, 0.34, 0.5, 0.12), base: [0, 0.55, -1.05], explode: [0, 0.4, -1.8], color: PIPE });
-    for (let i = 0; i < 4; i += 1) {
-        add({ id: 'exhaust', mesh: cylinderMesh(0.12, 0.6, 'z'), base: [-1.5 + i, 0.7, -0.85], explode: [0, 0.5, -1.6], color: PIPE, rotX: Math.PI / 2 });
-    }
-    // red accent: oil filter on the block
-    add({ id: 'block', mesh: cylinderMesh(0.24, 0.5, 'z'), base: [1.4, -0.35, 1.0], explode: [0.4, -0.6, 1.2], color: RED, metal: 0.45, rough: 0.34, aniso: 0.05, rotX: Math.PI / 2 });
-
-    parts.forEach((p) => {
-        const m = MAT[p.id] || [0.85, 0.4, 0.2];
-        if (p.metal === undefined) p.metal = m[0];
-        if (p.rough === undefined) p.rough = m[1];
-        if (p.aniso === undefined) p.aniso = m[2];
-    });
-    return parts;
-}
 
 const VERT = `
 attribute vec3 aPos;
@@ -495,19 +313,6 @@ function compile(gl: WebGLRenderingContext, type: number, source: string): WebGL
 
 /* --------------------------- model preparation ---------------------------- */
 
-const GROUP_LABEL: Record<string, { ar: string; en: string }> = {
-    block: { ar: 'بلوك المحرك', en: 'Cylinder block' },
-    head: { ar: 'وش السلندر', en: 'Cylinder head' },
-    valveCover: { ar: 'غطاء البوجيهات', en: 'Valve cover' },
-    sump: { ar: 'كرتير الزيت', en: 'Oil sump' },
-    pistons: { ar: 'البساتم', en: 'Pistons' },
-    crank: { ar: 'عمود الكرنك', en: 'Crankshaft' },
-    intake: { ar: 'مجمع السحب', en: 'Intake manifold' },
-    exhaust: { ar: 'مجمع العادم', en: 'Exhaust manifold' },
-    timing: { ar: 'غطاء الكاتينة', en: 'Timing cover' },
-    waterPump: { ar: 'طرمبة المياه', en: 'Water pump' },
-    flywheel: { ar: 'الحدافة', en: 'Flywheel' },
-};
 
 type DrawItem = {
     prim: GlbPrim;
@@ -729,14 +534,6 @@ export function Engine3D({ explode = 0, selected = null, onSelect, compact = fal
             }
         };
 
-        const project = (world: number[], w: number, h: number): [number, number] | null => {
-            const x = world[0], y = world[1], z = world[2];
-            const cx = vp[0] * x + vp[4] * y + vp[8] * z + vp[12];
-            const cy = vp[1] * x + vp[5] * y + vp[9] * z + vp[13];
-            const cw = vp[3] * x + vp[7] * y + vp[11] * z + vp[15];
-            if (cw <= 0.001) return null;
-            return [((cx / cw) * 0.5 + 0.5) * w, (0.5 - (cy / cw) * 0.5) * h];
-        };
 
         const draw = (time: number) => {
             raf = window.requestAnimationFrame(draw);
