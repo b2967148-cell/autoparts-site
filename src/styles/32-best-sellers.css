@@ -1,0 +1,95 @@
+/* Best sellers row and the closing sections. */
+/* ---------- best sellers five across ---------- */
+.pe-grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+
+/* ---------- footer trust row ---------- */
+.pe-footer .pe-footer-trust { list-style: none; margin: 0 0 26px; padding: 0 0 20px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; border-bottom: 1px solid rgba(59,130,246,0.16); }
+.pe-footer .pe-footer-trust li { display: flex; align-items: center; gap: 10px; color: #cfdaee; font-size: 12.5px; text-align: start; }
+.pe-footer-trust svg { color: #58a6ff; flex: none; }
+
+@media (max-width: 1000px) {
+    .pe-brandrow { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .pe-cats-split { grid-template-columns: 1fr; }
+    .pe-grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pe-footer-trust { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+    .pe-cats-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pe-grid-5 { grid-template-columns: 1fr; }
+}
+
+/* ---------- compatibility banner ---------- */
+.pe-compat {
+    position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 18px;
+    padding: 18px 22px; border-radius: 18px; overflow: hidden;
+    border: 1px solid rgba(59,130,246,0.28);
+    background: radial-gradient(120% 140% at 12% 50%, #14233f 0%, #0a1424 60%, #070e1a 100%);
+}
+.pe-compat-car { width: 190px; height: auto; position: relative; z-index: 2; filter: drop-shadow(0 14px 22px rgba(0,0,0,0.55)); }
+.pe-compat-trail { position: absolute; inset-inline-start: 10px; top: 50%; width: 210px; height: 70px; transform: translateY(-50%); background: radial-gradient(60% 60% at 30% 50%, rgba(240,24,53,0.55), rgba(240,24,53,0) 70%); filter: blur(6px); }
+.pe-compat-copy { position: relative; z-index: 2; display: flex; align-items: center; gap: 12px; }
+.pe-compat-text { display: flex; flex-direction: column; gap: 3px; }
+.pe-compat-text b { font-size: 17px; color: #fff; }
+.pe-compat-text span { font-size: 12.5px; color: #b9c6dd; }
+.pe-compat-badge { display: grid; place-items: center; flex: none; }
+.pe-compat-btn { position: relative; z-index: 2; min-height: 46px; padding: 0 22px; white-space: nowrap; justify-self: end; }
+@media (max-width: 900px) {
+    .pe-compat { grid-template-columns: 1fr; gap: 12px; }
+    .pe-compat-car { width: 150px; margin: 0 auto; }
+    .pe-compat-copy { grid-template-columns: auto 1fr; }
+    .pe-compat-btn { width: 100%; }
+}
+
+/* mockup card action: solid site red */
+.pe-card .pe-card-add { background: linear-gradient(180deg, #f02a3c, var(--pe-red)); color: #fff; border: 0; box-shadow: 0 10px 22px -14px rgba(240,24,53,0.9); }
+.pe-card .pe-card-add:disabled { opacity: 0.55; }
+.pe-card .pe-btn-added { background: linear-gradient(180deg, #22c55e, #16a34a); color: #06210f; }
+
+/* ---------- wishlist heart + page ---------- */
+.pe-card { position: relative; }
+.pe-card-wish {
+    position: absolute; top: 10px; inset-inline-start: 10px; z-index: 3; width: 30px; height: 30px;
+    display: grid; place-items: center; border-radius: 50%; cursor: pointer;
+    border: 1px solid rgba(255,255,255,0.22); background: rgba(7,12,27,0.72); color: #cfdaee;
+}
+.pe-card-wish:hover { color: #fff; border-color: rgba(255,255,255,0.45); }
+.pe-card-wish.is-on { color: #ff4055; border-color: rgba(240,24,53,0.7); background: rgba(40,8,14,0.85); }
+.pe-card-wish.is-on svg { fill: currentColor; }
+.pe-wishbtn { position: relative; }
+.pe-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 900px) { .pe-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .pe-grid-4 { grid-template-columns: 1fr; } }
+
+/* price stack: old price above, current price big, one readable column */
+.pe-card .pe-card-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+/* Two separate line boxes, never one shared row: the struck old price gets its
+   own line above with a real gap, and the current price keeps the row. Both are
+   static; the line-height is tall enough that Arabic glyph ink cannot bleed out
+   of the old price's box and collide with the price under it. */
+.pe-card .pe-card-foot > div { display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 6px; min-width: 0; }
+.pe-card .pe-price { position: static; font-size: 18px; font-weight: 900; color: #fff; line-height: 1.25; white-space: nowrap; }
+/* a discount card carries one extra line, so the body fills the card and the
+   button is pinned to its bottom: every card in the row keeps its action on the
+   same baseline whether or not it carries a struck-through old price */
+.pe-card .pe-card-body { flex: 1 1 auto; }
+.pe-card .pe-card-add { margin-top: auto; }
+.pe-card .pe-price-old {
+    position: static; display: block; margin: 0; padding-block: 1px;
+    font-size: 12px; font-weight: 600; color: #8fa0bb; line-height: 1.7;
+    text-decoration: line-through; text-decoration-thickness: 1px; text-decoration-color: #8fa0bb;
+    white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+.pe-card .pe-badge-sale { position: absolute; inset-inline-start: 10px; bottom: 10px; }
+
+/* best seller badge + legible demo note */
+.pe-card-top { position: absolute; top: 10px; inset-inline-end: 10px; z-index: 3; padding: 4px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 800; color: #fff; background: linear-gradient(180deg, #3b82f6, #1d4ed8); box-shadow: 0 6px 14px -8px rgba(29,78,216,0.9); }
+.pe-demo-note { display: flex; align-items: flex-start; gap: 8px; margin: -4px 0 16px; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(59,130,246,0.28); background: rgba(13,24,44,0.85); color: #b9c6dd; font-size: 12px; line-height: 1.7; }
+.pe-demo-note svg { color: #58a6ff; flex: none; margin-top: 3px; }
+
+/* keep OEM pill clear of the heart and the badge */
+.pe-card .pe-card-oem { top: auto; bottom: 10px; inset-inline-end: 10px; }
+.pe-card .pe-badge-sale { top: auto; bottom: 10px; inset-inline-start: 10px; }
+
+/* header: single row, nav item that shows the chosen car */
+.pe-nav a.is-set { color: #fff; font-weight: 700; }
+.pe-nav a.is-set::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #22c55e; margin-inline-end: 6px; vertical-align: middle; }

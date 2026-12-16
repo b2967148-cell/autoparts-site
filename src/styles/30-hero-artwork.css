@@ -1,0 +1,105 @@
+/* Photographic hero, owner artwork hero and the mobile hero composition. */
+/* ---------- photographic hero ---------- */
+.pe-hero2-photo-wrap { position: absolute; inset: 0; overflow: hidden; }
+.pe-hero2-photo {
+    position: absolute; left: -4%; top: 6%; width: 108%; height: auto;
+    filter: brightness(.94) contrast(1.1) saturate(.94);
+    mask-image: linear-gradient(180deg, rgba(0,0,0,0) 0%, #000 12%, #000 72%, rgba(0,0,0,0) 96%),
+                linear-gradient(90deg, rgba(0,0,0,0) 0%, #000 10%, #000 92%, rgba(0,0,0,0) 100%);
+    mask-composite: intersect; -webkit-mask-composite: source-in;
+}
+.pe-hero2-reflect {
+    position: absolute; left: -4%; top: 6%; width: 108%; height: auto;
+    transform: scaleY(-1) translateY(-100%); transform-origin: center;
+    opacity: .18; filter: blur(8px) brightness(.65);
+    mask-image: linear-gradient(to top, rgba(0,0,0,.9), rgba(0,0,0,0) 55%);
+    -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,.9), rgba(0,0,0,0) 55%);
+}
+.pe-hero2-sweep {
+    position: absolute; top: 8%; left: 0; width: 34%; height: 78%; pointer-events: none;
+    background: linear-gradient(105deg, rgba(255,255,255,0) 36%, rgba(190,220,255,.26) 50%, rgba(255,255,255,0) 64%);
+    transform: translateX(-120%) skewX(-8deg); mix-blend-mode: screen;
+    animation: pe-sweep 7.5s ease-in-out 1.4s infinite;
+}
+@keyframes pe-sweep {
+    0%, 54% { transform: translateX(-120%) skewX(-8deg); opacity: 0; }
+    62% { opacity: .9; }
+    88%, 100% { transform: translateX(360%) skewX(-8deg); opacity: 0; }
+}
+.pe-hero2-part {
+    position: absolute; display: grid; place-items: center; width: 132px; height: 132px; padding: 10px;
+    border-radius: 22px; pointer-events: none;
+    background: radial-gradient(120% 120% at 30% 20%, rgba(30,52,90,.5), rgba(10,14,24,.28));
+    box-shadow: 0 22px 44px rgba(0,0,0,.5), inset 0 1px 0 rgba(180,205,255,.1);
+    animation: pe-drift 9s ease-in-out infinite;
+}
+.pe-hero2-part img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 10px 16px rgba(0,0,0,.6)); }
+.pe-hero2-part.is-1 { left: 4%;  top: 14%; animation-delay: -1s; }
+.pe-hero2-part.is-2 { left: 22%; top: 4%;  width: 104px; height: 104px; animation-delay: -3.4s; }
+.pe-hero2-part.is-3 { right: 3%; top: 9%;  animation-delay: -5.2s; }
+.pe-hero2-part.is-4 { right: 9%; bottom: 14%; width: 108px; height: 108px; animation-delay: -7.1s; }
+@keyframes pe-drift { 0%, 100% { transform: translate3d(0,0,0); } 50% { transform: translate3d(0,-12px,0); } }
+
+@media (prefers-reduced-motion: reduce) {
+    .pe-hero2-part { animation: none; }
+    .pe-hero2-sweep { animation: none; opacity: 0; }
+}
+@media (max-width: 900px) {
+    .pe-hero2-part { width: 92px; height: 92px; }
+    .pe-hero2-part.is-2, .pe-hero2-part.is-4 { width: 74px; height: 74px; }
+    .pe-hero2-part.is-2 { left: 30%; }
+}
+
+/* dark Mercedes frame: crush the white studio into a lit pool, feather every edge */
+.pe-hero2-photo, .pe-hero2-reflect { filter: brightness(.62) contrast(1.16) saturate(.82) hue-rotate(-6deg); }
+.pe-hero2-photo-wrap { background: #0A0A0C; }
+.pe-hero2-pool {
+    position: absolute; inset: 0; pointer-events: none;
+    background:
+        radial-gradient(58% 62% at 46% 54%, rgba(10,10,12,0) 0%, rgba(10,10,12,.55) 58%, rgba(10,10,12,.94) 82%),
+        radial-gradient(120% 90% at 50% 110%, rgba(8,124,255,.10) 0%, rgba(10,10,12,0) 60%),
+        linear-gradient(180deg, rgba(10,10,12,.75) 0%, rgba(10,10,12,0) 22%, rgba(10,10,12,0) 66%, rgba(10,10,12,.98) 100%);
+}
+
+/* ---------- owner artwork hero ---------- */
+.pe-root .file-card { max-width: none; padding: 0; }
+.pe-page { max-width: 1240px; margin-inline: auto; }
+.pe-root { overflow-x: hidden; }
+.pe-hero3 { position: relative; width: auto; max-width: none; left: auto; transform: none; margin: 0; margin-inline: calc(50% - 50vw); overflow: visible; background: #060A12; }
+.pe-hero3-media { display: block; width: 100%; }
+.pe-hero3-media img { display: block; width: 100%; height: auto; max-width: none; object-fit: fill; object-position: center; border-radius: 0; }
+.pe-hero3-hit {
+    position: absolute; display: block; border: 0; background: transparent; border-radius: 12px;
+    top: 65.6%; height: 10.2%;
+}
+.pe-hero3-hit.is-shop { left: 81.6%; width: 13.2%; }
+.pe-hero3-hit.is-vehicle { left: 69.3%; width: 11.6%; }
+.pe-hero3-hit:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.pe-hero3-sr {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+    clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+.pe-hero3-sr h1 { font-size: 1px; margin: 0; }
+.pe-hero3-sr p { font-size: 1px; margin: 0; }
+
+@media (max-width: 760px) {
+    .pe-hero3 { width: auto; margin-inline: 0; left: 0; transform: none; }
+    .pe-hero3-media, .pe-hero3-hit { display: none !important; }
+    .pe-hero3-m { display: block !important; }
+}
+
+
+/* ---------- mobile hero composition (no crop of the desktop artwork) ---------- */
+.pe-hero3-m { display: none; position: relative; padding: 22px 16px 26px; background: radial-gradient(120% 80% at 70% 0%, #16233f 0%, #0a1220 55%, #070d18 100%); }
+.pe-hero3-m-parts { display: flex; align-items: center; justify-content: center; gap: 6px; }
+.pe-hero3-m-parts img { width: 30%; max-width: 112px; height: auto; filter: drop-shadow(0 10px 18px rgba(0,0,0,0.55)); }
+.pe-hero3-m-car { display: block; width: 100%; max-width: 420px; margin: -6px auto 0; height: auto; filter: drop-shadow(0 18px 26px rgba(0,0,0,0.6)); }
+.pe-hero3-m-copy { margin-top: 6px; text-align: right; }
+.pe-hero3-m-pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(59,130,246,0.45); background: rgba(11,18,32,0.7); font-size: 11.5px; color: #dbe6ff; }
+.pe-hero3-m-copy h1 { margin: 10px 0 0; font-size: 27px; line-height: 1.25; font-weight: 900; color: #fff; }
+.pe-hero3-m-copy h1 span { display: block; color: var(--pe-red2); }
+.pe-hero3-m-copy p { margin: 10px 0 0; font-size: 13px; line-height: 1.75; color: #b9c6dd; }
+.pe-hero3-m-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+.pe-hero3-m-btns a { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 46px; border-radius: 12px; font-size: 13.5px; font-weight: 800; }
+.pe-hero3-m-btns a.is-red { background: linear-gradient(180deg, #f02a3c, var(--pe-red)); color: #fff; box-shadow: 0 12px 24px -14px rgba(240,24,53,0.95); }
+.pe-hero3-m-btns a.is-line { border: 1px solid rgba(255,255,255,0.42); color: #fff; background: rgba(8,14,26,0.55); }

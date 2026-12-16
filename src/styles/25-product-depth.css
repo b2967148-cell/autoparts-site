@@ -1,0 +1,39 @@
+/* Product page depth, autocomplete suggestion chips. */
+/* Stage 6: product page depth */
+.pe-thumbs { display: flex; gap: 8px; }
+.pe-thumb { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 7px; border-radius: 12px; border: 1px solid var(--pe-line); background: #0a1330; color: var(--pe-ink2); font-size: 11px; font-weight: 600; cursor: pointer; }
+.pe-thumb.is-on { border-color: rgba(225, 29, 46, 0.55); background: rgba(225, 29, 46, 0.06); color: #fff; }
+.pe-thumb img { width: 58px; height: 58px; object-fit: cover; border-radius: 8px; background: #060b18; }
+.pe-thumb-3d { justify-content: center; }
+.pe-thumb-badge { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 8px; background: linear-gradient(150deg, #1b2b5c, #0b1330); color: var(--pe-cyan); font-size: 13px; font-weight: 800; letter-spacing: 0.04em; }
+.pe-media-3d { border-radius: 18px; overflow: hidden; border: 1px solid var(--pe-line); background: #060b18; }
+.pe-media-3d .pe3d { height: clamp(260px, 34vw, 380px); }
+.pe-demo-tag { padding: 1px 7px; border-radius: 999px; border: 1px solid var(--pe-line); background: rgba(255, 255, 255, 0.05); color: var(--pe-ink3); font-size: 10px; font-weight: 700; }
+.pe-avail { display: flex; flex-direction: column; gap: 8px; }
+.pe-avail-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; }
+.pe-avail-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; color: var(--pe-ink2); }
+.pe-avail-list li { display: flex; align-items: center; gap: 7px; }
+.pe-ship-table { margin-top: 12px; }
+.pe-reviews-empty { padding: 14px 16px; border-radius: 14px; border: 1px dashed var(--pe-line); background: #0a1330; font-size: 12.5px; line-height: 1.7; color: var(--pe-ink2); }
+.pe-reviews-empty p { margin: 0; }
+.pe-reviews-empty .pe-note { margin-top: 6px; }
+
+@media (max-width: 720px) {
+    .pe-ship-table .pe-fit-head, .pe-ship-table .pe-fit-row { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr) minmax(0, 0.9fr); row-gap: 0; }
+    .pe-ship-table .pe-fit-head span:nth-child(3), .pe-ship-table .pe-fit-row span:nth-child(3) { display: block; }
+}
+
+/* Section 12: autocomplete ranking chips and vehicle / brand suggestions */
+.pe-suggest-kind { flex: none; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--pe-line); font-size: 9.5px; font-weight: 700; letter-spacing: 0.02em; color: var(--pe-ink3); text-transform: uppercase; }
+.pe-suggest-kind.is-oem { border-color: rgba(89, 194, 255, 0.55); color: #7fd0ff; }
+.pe-suggest-kind.is-fits { border-color: rgba(60, 200, 130, 0.5); color: #67d79b; }
+.pe-suggest-kind.is-brand { border-color: rgba(225, 29, 46, 0.5); color: #ff8a94; }
+.pe-suggest-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 7px 10px 3px; }
+.pe-suggest-label { margin: 0; flex: none; font-size: 10px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--pe-ink3); }
+.pe-suggest-chip { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--pe-line); background: #0a1330; color: var(--pe-ink2); font-size: 11.5px; font-weight: 600; cursor: pointer; }
+.pe-suggest-chip:hover { border-color: rgba(225, 29, 46, 0.5); color: #fff; }
+
+@media (max-width: 560px) {
+    .pe3d-credit { bottom: 22px; padding: 4px 7px; font-size: 8.5px; line-height: 1.32; }
+    .pe3d-hint { display: none; }
+}

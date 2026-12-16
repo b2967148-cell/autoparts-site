@@ -1,0 +1,9 @@
+/* Reveal hooks used by the motion observer. */
+/* ============ reveal ============ */
+.pe-reveal { height: 100%; }
+.pe-reveal.pe-armed { opacity: 0; transform: translateY(14px); transition: opacity var(--mv-base) var(--mv-ease), transform var(--mv-base) var(--mv-ease); }
+.pe-reveal.pe-armed.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+    .pe-root *, .pe-root *::before, .pe-root *::after { animation: none !important; transition: none !important; }
+    .pe-reveal.pe-armed { opacity: 1; transform: none; }
+}

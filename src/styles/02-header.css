@@ -1,0 +1,49 @@
+/* Site header, navigation, language switch and the cart/wishlist controls. */
+/* ============ header ============ */
+.pe-header { position: relative; z-index: 30; background: rgba(8, 13, 30, 0.92); border-bottom: 1px solid var(--pe-line); backdrop-filter: blur(14px); }
+.pe-header-inner { display: flex; align-items: center; gap: 16px; padding: 12px clamp(14px, 3vw, 26px); flex-wrap: wrap; }
+.pe-logo { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; }
+.pe-logo-mark { display: grid; place-items: center; width: 40px; height: 40px; }
+.pe-logo-text { display: flex; flex-direction: column; line-height: 1.05; }
+.pe-logo-text b { font-family: var(--pe-display); font-size: 21px; font-weight: 800; letter-spacing: -0.03em; }
+.pe-logo-text b i { font-style: normal; color: var(--pe-red2); }
+.pe-logo-text em { font-style: normal; font-size: 9.5px; letter-spacing: 0.04em; color: var(--pe-ink3); margin-top: 3px; }
+.pe-search { position: relative; flex: 1 1 260px; min-width: 200px; max-width: 430px; display: flex; align-items: center; gap: 9px; height: 44px; padding: 0 14px; border-radius: 999px; background: #0b1330; border: 1px solid var(--pe-line); transition: border-color var(--mv-fast), box-shadow var(--mv-fast); }
+.pe-search.is-focus { border-color: rgba(89, 194, 255, 0.55); box-shadow: 0 0 0 3px rgba(47, 107, 255, 0.16); }
+.pe-search svg { color: var(--pe-ink3); flex: 0 0 auto; }
+.pe-search input { flex: 1; min-width: 0; height: 100%; border: 0; background: none; color: var(--pe-ink); font: inherit; font-size: 13.5px; outline: none; }
+.pe-search input::placeholder { color: var(--pe-ink3); }
+.pe-search-clear { display: grid; place-items: center; width: 24px; height: 24px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.08); color: var(--pe-ink2); }
+.pe-suggest { position: absolute; inset-inline: 0; top: calc(100% + 8px); background: #0c1430; border: 1px solid var(--pe-line2); border-radius: 16px; padding: 8px; box-shadow: 0 24px 50px -20px #000; z-index: 40; }
+.pe-suggest-row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; }
+.pe-suggest-row:hover { background: rgba(255, 255, 255, 0.06); }
+.pe-suggest-icon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: rgba(47, 107, 255, 0.16); color: var(--pe-cyan); flex: 0 0 auto; }
+.pe-suggest-name { flex: 1; min-width: 0; font-size: 13px; display: flex; flex-direction: column; }
+.pe-suggest-name em { font-style: normal; color: var(--pe-ink3); font-size: 11.5px; }
+.pe-suggest-row b { font-size: 12.5px; color: var(--pe-ink); white-space: nowrap; }
+.pe-suggest-empty { padding: 10px; font-size: 13px; color: var(--pe-ink2); }
+.pe-suggest-all { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 9px; margin-top: 4px; border-top: 1px solid var(--pe-line); font-size: 12.5px; font-weight: 700; color: var(--pe-cyan); }
+.pe-nav { display: flex; align-items: center; gap: 4px; flex: 0 0 auto; }
+.pe-nav > a, .pe-nav-drop > button { display: inline-flex; align-items: center; gap: 5px; padding: 9px 13px; border-radius: 999px; font-size: 13.5px; font-weight: 600; color: var(--pe-ink2); border: 0; background: none; white-space: nowrap; transition: color var(--mv-fast), background var(--mv-fast); }
+.pe-nav > a:hover, .pe-nav-drop > button:hover { color: var(--pe-ink); background: rgba(255, 255, 255, 0.05); }
+.pe-nav > a.is-on, .pe-nav > a.active, .pe-nav > a[aria-current="page"] { background: linear-gradient(180deg, #f02a3c, var(--pe-red)); color: #fff; box-shadow: 0 8px 20px -10px rgba(225, 29, 46, 0.9); }
+.pe-nav-drop { position: relative; }
+.pe-nav-drop.is-open > button { color: var(--pe-ink); background: rgba(255, 255, 255, 0.06); }
+.pe-menu { position: absolute; top: calc(100% + 10px); inset-inline-start: 0; min-width: 230px; padding: 10px; border-radius: 16px; background: #0c1430; border: 1px solid var(--pe-line2); box-shadow: 0 26px 60px -24px #000; display: none; z-index: 40; }
+.pe-nav-drop.is-open .pe-menu { display: block; }
+.pe-menu a { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 10px; border-radius: 10px; font-size: 13px; color: var(--pe-ink2); }
+.pe-menu a:hover { background: rgba(255, 255, 255, 0.06); color: var(--pe-ink); }
+.pe-menu a span { font-size: 11.5px; color: var(--pe-ink3); }
+.pe-menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+.pe-actions { display: flex; align-items: center; gap: 6px; margin-inline-start: auto; }
+.pe-support { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 12px; color: var(--pe-ink2); }
+.pe-support:hover { background: rgba(255, 255, 255, 0.05); color: var(--pe-ink); }
+.pe-support svg { color: var(--pe-cyan); }
+.pe-support span { display: flex; flex-direction: column; line-height: 1.15; }
+.pe-support b { font-size: 12px; color: var(--pe-ink); }
+.pe-support em { font-style: normal; font-size: 10.5px; color: var(--pe-ink3); }
+.pe-iconbtn { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: var(--pe-ink2); border: 1px solid transparent; }
+.pe-iconbtn:hover { color: var(--pe-ink); background: rgba(255, 255, 255, 0.06); border-color: var(--pe-line); }
+.pe-cartbtn { position: relative; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; color: var(--pe-ink); background: rgba(255, 255, 255, 0.05); border: 1px solid var(--pe-line); }
+.pe-cartbtn:hover { background: rgba(255, 255, 255, 0.1); }
+.pe-cartcount { position: absolute; top: -4px; inset-inline-start: -4px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 999px; background: var(--pe-red); color: #fff; font-size: 10.5px; font-weight: 800; display: grid; place-items: center; }

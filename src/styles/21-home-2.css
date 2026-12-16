@@ -1,0 +1,26 @@
+/* Second pass: WebGL viewer and the home search panel. */
+/* ---------- the WebGL viewer ---------- */
+.pe3d { position: relative; background-size: cover; background-position: center; width: 100%; height: clamp(300px, 40vw, 460px); border-radius: 20px; border: 1px solid var(--pe-line); background: radial-gradient(70% 80% at 50% 34%, #16224a 0%, rgba(7, 12, 27, 0.2) 62%), linear-gradient(180deg, #0a1226, #070c1b); overflow: hidden; touch-action: pan-y; }
+.pe3d.is-compact { height: clamp(260px, 30vw, 340px); }
+.pe3d-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; outline: none; }
+.pe3d-canvas.is-dragging { cursor: grabbing; }
+.pe3d-canvas:focus-visible { box-shadow: inset 0 0 0 2px rgba(89, 194, 255, 0.75); }
+.pe3d-credit { position: absolute; inset-inline: 12px; bottom: 30px; margin: 0; padding: 5px 9px; border-radius: 9px; background: rgba(6, 11, 24, 0.74); font-size: 10px; line-height: 1.45; color: rgba(255, 255, 255, 0.5); text-align: center; overflow-wrap: anywhere; pointer-events: auto; }
+.pe3d-credit a { color: rgba(255, 255, 255, 0.66); text-decoration: underline; text-underline-offset: 2px; }
+.pe3d-hint { position: absolute; inset-inline: 10px; bottom: 8px; font-size: 10px; line-height: 1.4; color: rgba(255, 255, 255, 0.42); text-align: center; pointer-events: none; }
+.pe3d-fallback { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 10px; align-items: center; justify-content: center; padding: 18px; text-align: center; }
+.pe3d-fallback p { font-size: 12px; color: var(--pe-ink2); max-width: 34ch; }
+.pe3d-fallback-list { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+
+/* ---------- home search panel ---------- */
+.pe-homesearch { margin: 0 clamp(16px, 3vw, 30px); padding: 14px; border-radius: 18px; border: 1px solid var(--pe-line); background: linear-gradient(180deg, #0d1733, #0a1024); }
+.pe-homesearch-tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+.pe-homesearch-tabs button { padding: 7px 13px; border-radius: 999px; border: 1px solid var(--pe-line); background: none; color: var(--pe-ink2); font-size: 12.5px; font-weight: 600; }
+.pe-homesearch-tabs button.is-on { background: rgba(47, 107, 255, 0.18); border-color: rgba(47, 107, 255, 0.55); color: #fff; }
+.pe-homesearch-body { min-width: 0; }
+.pe-homesearch .pe-searchbig { display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 14px; border-radius: 14px; border: 1px solid var(--pe-line2); background: rgba(255, 255, 255, 0.04); }
+.pe-homesearch .pe-searchbig input { flex: 1; min-width: 0; padding: 10px 0; border: 0; background: none; color: #fff; font-size: 14px; }
+.pe-homesearch .pe-searchbig input:focus { outline: none; }
+.pe-homesearch-hint { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; font-size: 12px; color: var(--pe-ink3); }
+.pe-homesearch-saved { display: flex; align-items: center; gap: 6px; margin-top: 10px; font-size: 12px; color: var(--pe-ink2); }
+.pe-homesearch-saved a { color: var(--pe-cyan); text-decoration: underline; }

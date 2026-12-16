@@ -1,0 +1,35 @@
+/* Second pass: sticky header, language switch, vehicle chip, mobile drawer, hero with the 3D stage. */
+/* ==========================================================================
+   AutoParts 2027 — header, hero stage, 3D, home sections, explorer
+   ========================================================================== */
+
+/* ---------- header: sticky, language switch, vehicle chip, mobile drawer ---------- */
+.pe-header { position: sticky; top: 0; z-index: 60; background: rgba(7, 12, 27, 0.86); backdrop-filter: blur(14px); border-bottom: 1px solid var(--pe-line); }
+.pe-lang { display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px; border-radius: 999px; border: 1px solid var(--pe-line2); font-size: 12px; font-weight: 600; color: var(--pe-ink3); white-space: nowrap; }
+.pe-lang span { transition: color var(--mv-fast); }
+.pe-lang span.is-on { color: #fff; }
+.pe-lang i { font-style: normal; color: var(--pe-ink3); opacity: 0.5; }
+.pe-lang:hover { border-color: rgba(89, 194, 255, 0.55); }
+.pe-vehchip { display: inline-flex; align-items: center; gap: 6px; max-width: 190px; padding: 8px 11px; border-radius: 999px; border: 1px solid var(--pe-line2); font-size: 12px; font-weight: 600; color: var(--pe-ink2); }
+.pe-vehchip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pe-vehchip.is-set { color: #fff; border-color: rgba(47, 208, 127, 0.5); background: rgba(47, 208, 127, 0.1); }
+.pe-burger { display: none; flex-direction: column; justify-content: center; gap: 4px; width: 38px; height: 38px; padding: 0 9px; border-radius: 11px; border: 1px solid var(--pe-line2); background: none; }
+.pe-burger span { display: block; height: 2px; border-radius: 2px; background: #fff; }
+.pe-mobile { border-top: 1px solid var(--pe-line); padding: 12px clamp(14px, 3vw, 22px) 18px; display: flex; flex-direction: column; gap: 12px; background: #080e20; }
+.pe-mobile-search .pe-search { max-width: none; }
+.pe-mobile-links { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.pe-mobile-links a { padding: 10px 12px; border-radius: 10px; background: rgba(255, 255, 255, 0.04); font-size: 13.5px; font-weight: 600; }
+.pe-mobile-title { font-size: 11.5px; color: var(--pe-ink3); margin-top: 4px; }
+.pe-mobile-cats { display: flex; flex-wrap: wrap; gap: 6px; }
+.pe-mobile-cats a { padding: 7px 11px; border-radius: 999px; border: 1px solid var(--pe-line); font-size: 12.5px; color: var(--pe-ink2); }
+.pe-menu-wide { min-width: 340px; }
+.pe-menu-cats { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+.pe-menu-cats a { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 10px; border-radius: 10px; font-size: 13px; color: var(--pe-ink2); }
+.pe-menu-cats a:hover { background: rgba(255, 255, 255, 0.06); color: var(--pe-ink); }
+.pe-menu-cats a span { font-size: 11.5px; color: var(--pe-ink3); }
+
+/* ---------- hero with the 3D stage ---------- */
+.pe-hero { display: grid; grid-template-columns: 1.02fr 1fr; align-items: center; gap: clamp(12px, 2vw, 26px); padding: clamp(16px, 2.6vw, 30px) clamp(16px, 3vw, 30px) clamp(18px, 2.6vw, 28px); }
+.pe-hero-stage { position: relative; min-width: 0; }
+.pe-hero-note { margin-top: 6px; font-size: 10.5px; line-height: 1.5; color: var(--pe-ink3); text-align: center; }
+.pe-hero-sub { display: block; max-width: 46ch; color: #cdd6e8; }

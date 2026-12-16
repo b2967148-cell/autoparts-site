@@ -1,0 +1,24 @@
+/* Value/steps/CTA blocks and the search page. */
+/* ============ value, steps, cta ============ */
+.pe-value { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.pe-value-3 { grid-template-columns: repeat(3, 1fr); margin-top: 18px; }
+.pe-value-card { display: flex; flex-direction: column; gap: 6px; padding: 16px; border-radius: 16px; border: 1px solid var(--pe-line); background: linear-gradient(180deg, #0d1733, #0a1024); height: 100%; }
+.pe-value-card > span { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 11px; background: rgba(47, 107, 255, 0.14); color: var(--pe-cyan); border: 1px solid rgba(47, 107, 255, 0.24); }
+.pe-value-card h3 { font-size: 13.5px; }
+.pe-value-card p { font-size: 12px; color: var(--pe-ink3); line-height: 1.7; }
+.pe-steps { border-radius: 18px; border: 1px solid var(--pe-line); background: #0a1330; padding: clamp(16px, 2.4vw, 24px); }
+.pe-steps ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; counter-reset: s; }
+.pe-steps li { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 13px; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--pe-line); counter-increment: s; }
+.pe-steps li b { font-size: 13px; }
+.pe-steps li b::before { content: counter(s); display: inline-grid; place-items: center; width: 20px; height: 20px; margin-inline-end: 7px; border-radius: 50%; background: var(--pe-red); color: #fff; font-size: 11px; }
+.pe-steps li span { font-size: 12px; color: var(--pe-ink3); }
+.pe-cta-band { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 14px; padding: 18px; border-radius: 16px; border: 1px solid rgba(225, 29, 46, 0.32); background: radial-gradient(80% 140% at 10% 0%, rgba(225, 29, 46, 0.22), rgba(10, 16, 36, 0) 65%), #0a1330; }
+.pe-cta-band h3 { font-size: 15px; }
+.pe-cta-band p { font-size: 12.5px; color: var(--pe-ink2); margin-top: 4px; max-width: 52ch; }
+
+/* ============ search page ============ */
+.pe-searchpage { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; }
+.pe-searchbig { display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 16px; border-radius: 999px; background: #0a1330; border: 1px solid var(--pe-line2); }
+.pe-searchbig input { flex: 1; min-width: 0; border: 0; background: none; color: var(--pe-ink); font: inherit; font-size: 14.5px; outline: none; }
+.pe-searchbig button { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, 0.08); color: var(--pe-ink2); }
+.pe-chips { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; font-size: 11.5px; color: var(--pe-ink3); }

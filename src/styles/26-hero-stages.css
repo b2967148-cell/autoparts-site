@@ -1,0 +1,119 @@
+/* Hero stages, engine section anchors, FAQ, focus rings, night scene, rotating hero. */
+/* Hero vehicle stage */
+.pe-hero-stage-car { position: relative; min-height: clamp(210px, 24vw, 310px); }
+
+
+/* Hero car: one still render, cut out of its studio grey and set on the navy stage */
+.pe-hero-car-wrap { display: flex; flex-direction: column; height: 100%; }
+.pe-hero-car { position: relative; width: 100%; flex: 1 1 auto; min-height: clamp(210px, 24vw, 310px); border-radius: 22px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.07); background: radial-gradient(120% 90% at 50% 22%, #101a38 0%, #080d1c 60%, #05080f 100%); display: grid; place-items: center; }
+.pe-hero-car picture { position: relative; z-index: 2; display: block; width: 100%; padding: 3% 2% 4%; }
+.pe-hero-car-img { display: block; width: 100%; height: auto; filter: drop-shadow(0 30px 34px rgba(0, 0, 0, 0.55)); }
+.pe-hero-car-glow { position: absolute; inset: 6% 2% 14% 2%; z-index: 1; background: radial-gradient(58% 54% at 50% 46%, rgba(255, 120, 30, 0.22), rgba(225, 29, 46, 0.10) 55%, rgba(0, 0, 0, 0) 78%); }
+.pe-hero-car-shadow { position: absolute; left: 6%; right: 6%; bottom: 13%; height: 34px; z-index: 1; background: radial-gradient(50% 50% at 50% 50%, rgba(0, 0, 0, 0.60), rgba(0, 0, 0, 0) 72%); filter: blur(7px); }
+@media (max-width: 900px) { .pe-hero-car, .pe-hero-stage-car { min-height: 190px; } .pe-hero-car picture { padding: 2% 1% 3%; } }
+
+/* Engine section, mid page */
+.pe-engine-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
+.pe-engine-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.85fr); gap: 14px; align-items: start; }
+.pe-engine-stage .pe3d { height: clamp(340px, 42vw, 520px); border-radius: 18px; overflow: hidden; }
+.pe-engine-controls { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.pe-engine-controls label { font-size: 11.5px; color: var(--pe-ink3); }
+.pe-engine-controls input { flex: 1; accent-color: var(--pe-red); }
+.pe-engine-rail { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; padding: 0; }
+.pe-engine-parts { border-radius: 16px; border: 1px solid var(--pe-line); background: #0a1024; padding: 14px; }
+.pe-engine-count { margin: 0 0 4px; font-size: 11px; color: var(--pe-ink3); }
+@media (max-width: 900px) {
+    .pe-engine-grid { grid-template-columns: minmax(0, 1fr); }
+    .pe-hero-stage-car { min-height: 190px; }
+}
+
+/* engine section anchors land below the sticky header */
+#engine-anatomy { scroll-margin-top: 88px; }
+#engine-anatomy input[type="range"],
+.pe-engine-controls input[type="range"] {
+  -webkit-appearance: none; appearance: none;
+  width: 100%; height: 4px; border-radius: 999px; outline: none;
+  background: linear-gradient(90deg, #ff6a1e, #e01b2b 60%, rgba(255, 255, 255, 0.16) 60%);
+  box-shadow: 0 0 14px rgba(255, 106, 30, 0.35);
+}
+#engine-anatomy input[type="range"]::-webkit-slider-thumb,
+.pe-engine-controls input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: #fff; border: 3px solid #ff6a1e; cursor: pointer;
+  box-shadow: 0 0 12px rgba(255, 106, 30, 0.65);
+}
+#engine-anatomy input[type="range"]::-moz-range-thumb,
+.pe-engine-controls input[type="range"]::-moz-range-thumb {
+  width: 14px; height: 14px; border-radius: 50%;
+  background: #fff; border: 3px solid #ff6a1e; cursor: pointer;
+}
+
+
+/* ---------- FAQ and business details ---------- */
+.pe-faq { margin-top: 22px; }
+.pe-faq-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.pe-faq-item { border: 1px solid var(--pe-line); border-radius: 12px; background: #0a1024; padding: 10px 14px; }
+.pe-faq-item summary { cursor: pointer; font-weight: 600; font-size: 13.5px; color: var(--pe-ink); list-style: none; display: flex; justify-content: space-between; gap: 10px; }
+.pe-faq-item summary::-webkit-details-marker { display: none; }
+.pe-faq-item summary::after { content: "+"; color: var(--pe-red2); font-weight: 700; }
+.pe-faq-item[open] summary::after { content: "\2013"; }
+.pe-faq-item p { margin: 8px 0 2px; font-size: 12.5px; line-height: 1.75; color: var(--pe-ink2); }
+.pe-biz { margin-top: 22px; padding: 14px 16px; border-radius: 14px; border: 1px dashed rgba(255, 255, 255, 0.18); background: rgba(255, 255, 255, 0.02); }
+.pe-biz p { margin: 6px 0 10px; font-size: 12.5px; line-height: 1.7; color: var(--pe-ink2); }
+.pe-biz-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px 16px; }
+.pe-biz-list li { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; border-bottom: 1px solid var(--pe-line); padding-bottom: 6px; }
+.pe-biz-list span { color: var(--pe-ink3); }
+
+/* visible keyboard focus everywhere */
+.pe-root :focus-visible { outline: 2px solid var(--pe-red2); outline-offset: 2px; border-radius: 6px; }
+
+
+/* full-bleed night scene: the photo fills the panel, gradients melt its edges into the page */
+.pe-hero-car-photo { border: 0; background: #05080f; overflow: hidden; }
+.pe-hero-car-photo picture { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; z-index: 2; }
+.pe-hero-car-photo { background: transparent; }
+.pe-hero-car-photo .pe-hero-car-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 52%; filter: saturate(1.06) contrast(1.04); -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,0) 0%, #000 24%, #000 76%, rgba(0,0,0,0) 100%), linear-gradient(to bottom, rgba(0,0,0,0) 0%, #000 20%, #000 80%, rgba(0,0,0,0) 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, rgba(0,0,0,0) 0%, #000 24%, #000 76%, rgba(0,0,0,0) 100%), linear-gradient(to bottom, rgba(0,0,0,0) 0%, #000 20%, #000 80%, rgba(0,0,0,0) 100%); mask-composite: intersect; }
+.pe-hero-car-fade { position: absolute; inset: 0; z-index: 2; pointer-events: none; background-image:
+  linear-gradient(to top, rgba(7, 12, 27, 0.62) 0%, rgba(7, 12, 27, 0) 18%),
+  linear-gradient(to bottom, rgba(7, 12, 27, 0.48) 0%, rgba(7, 12, 27, 0) 16%),
+  linear-gradient(to left, rgba(7, 12, 27, 0.58) 0%, rgba(7, 12, 27, 0) 14%),
+  linear-gradient(to right, rgba(7, 12, 27, 0.58) 0%, rgba(7, 12, 27, 0) 14%),
+  radial-gradient(126% 118% at 50% 48%, rgba(7, 12, 27, 0) 66%, rgba(7, 12, 27, 0.52) 100%); }
+/* the copy column carries its own scrim, so the photo is never darkened for the copy's sake */
+@media (max-width: 900px) {
+  .pe-hero-car-fade, .pe-root[data-lang="ar"] .pe-hero-car-fade, .pe-root[data-lang="en"] .pe-hero-car-fade { background-image:
+    linear-gradient(to top, rgba(7, 12, 27, 0.60) 0%, rgba(7, 12, 27, 0) 20%),
+    linear-gradient(to bottom, rgba(7, 12, 27, 0.46) 0%, rgba(7, 12, 27, 0) 16%),
+    linear-gradient(to left, rgba(7, 12, 27, 0.44) 0%, rgba(7, 12, 27, 0) 8%),
+    linear-gradient(to right, rgba(7, 12, 27, 0.44) 0%, rgba(7, 12, 27, 0) 8%),
+    radial-gradient(122% 112% at 50% 46%, rgba(7, 12, 27, 0) 62%, rgba(7, 12, 27, 0.50) 100%); }
+  .pe-hero-car-photo .pe-hero-car-img { object-position: 50% 52%;
+    -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,0) 0%, #000 8%, #000 94%, rgba(0,0,0,0) 100%), linear-gradient(to bottom, rgba(0,0,0,0) 0%, #000 12%, #000 88%, rgba(0,0,0,0) 100%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, rgba(0,0,0,0) 0%, #000 8%, #000 94%, rgba(0,0,0,0) 100%), linear-gradient(to bottom, rgba(0,0,0,0) 0%, #000 12%, #000 88%, rgba(0,0,0,0) 100%);
+    mask-composite: intersect; }
+}
+
+/* the render is the night scene: it keeps its own red/cyan light trails, so no
+   CSS-drawn streaks or glow sit on top of it. Only the edge fade and the copy scrim stay. */
+.pe-hero-car-bleed { position: relative; flex: 1 1 auto; display: grid; min-height: inherit; }
+.pe-hero-car-photo { position: relative; z-index: 2; }
+/* a scrim only where the copy sits, so the bleeding light never fights the headline */
+.pe-hero-copy::before { content: ""; position: absolute; inset: -22px -26px; z-index: -1; pointer-events: none;
+  background: radial-gradient(78% 72% at 50% 46%, rgba(7, 12, 27, 0.88) 0%, rgba(7, 12, 27, 0.46) 62%, rgba(7, 12, 27, 0) 100%); }
+@media (max-width: 900px) {
+  .pe-hero-streak-red { left: -18%; width: 100%; height: 16px; }
+  .pe-hero-streak-cyan { right: -16%; width: 92%; height: 12px; }
+  .pe-hero-car-shadow { bottom: 3%; height: 18px; }
+}
+
+/* rotating hero: the photos stack, only the active one is opaque, and the change
+   is a pure opacity crossfade so nothing reflows. */
+.pe-hero-slide { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; margin: 0; opacity: 0; transition: opacity var(--mv-slow) var(--mv-ease); }
+.pe-hero-slide.is-active { opacity: 1; z-index: 3; }
+.pe-hero-dots { display: flex; align-items: center; justify-content: center; gap: 8px; height: 22px; margin-top: 8px; }
+.pe-hero-dot { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.26); cursor: pointer; transition: background var(--mv-fast) var(--mv-ease), transform var(--mv-fast) var(--mv-ease); }
+.pe-hero-dot:hover { background: rgba(255, 255, 255, 0.55); }
+.pe-hero-dot.is-active { background: var(--pe-red2); transform: scale(1.2); }
+@media (prefers-reduced-motion: reduce) { .pe-hero-slide { transition: none; } }

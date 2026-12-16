@@ -1,0 +1,144 @@
+/* Webfonts, design tokens, type scale and buttons. */
+/* ============ Webfonts: all self-hosted in this bundle, nothing fetched from Google at runtime ============
+   Arabic body:    Tajawal (SIL Open Font License 1.1), arabic subset, weights 400 and 700
+   Arabic display: Noto Kufi Arabic (SIL Open Font License 1.1), arabic subset, weight 700
+   Latin:          IBM Plex Sans (SIL Open Font License 1.1), latin subset, 400/600/700, kept for English strings
+   Each Arabic face declares the arabic unicode-range only, so Latin characters skip it and land on the Latin face. */
+@font-face {
+    font-family: "Tajawal";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("../fonts/tajawal-arabic-400.woff2") format("woff2");
+    unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+@font-face {
+    font-family: "Tajawal";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("../fonts/tajawal-arabic-700.woff2") format("woff2");
+    unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+@font-face {
+    font-family: "Noto Kufi Arabic";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("../fonts/noto-kufi-arabic-700.woff2") format("woff2");
+    unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+@font-face {
+    font-family: "Plex Latin";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("../fonts/plex-latin-400.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD, U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+    font-family: "Plex Latin";
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url("../fonts/plex-latin-600.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD, U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+    font-family: "Plex Latin";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("../fonts/plex-latin-700.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD, U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+html, body, #root { margin: 0; min-height: 100%; }
+
+/* ============ tokens ============ */
+.pe-root {
+    --pe-bg: #050D1D;
+    --pe-bg2: #0A1B36;
+    --pe-panel: #0A1B36;
+    --pe-panel2: #101b38;
+    --pe-line: rgba(255, 255, 255, 0.09);
+    --pe-line2: rgba(255, 255, 255, 0.18);
+    --pe-ink: #ffffff;
+    --pe-ink2: #C9D2E0;
+    --pe-ink3: #7583a2;
+    --pe-red: #F01835;
+    --pe-red2: #ff3347;
+    --pe-blue: #087CFF;
+    --pe-cyan: #59c2ff;
+    --pe-green: #2fd07f;
+    --pe-r: 18px;
+    --pe-r-sm: 12px;
+    --pe-font: "Tajawal", "Plex Latin", "KMR Melange Grotesk", "Noto Sans Arabic", "Geeza Pro", "Segoe UI", Tahoma, sans-serif;
+    --pe-display: "Noto Kufi Arabic", "Tajawal", "Plex Latin", "Aime", "KMR Melange Grotesk", "Noto Sans Arabic", "Geeza Pro", "Segoe UI", Tahoma, sans-serif;
+    color-scheme: dark;
+    background: var(--pe-bg);
+    color: var(--pe-ink);
+    font-family: var(--pe-font);
+    font-size: 15px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+}
+.pe-root .file-card {
+    max-width: 1240px;
+    padding: 0;
+    background: radial-gradient(120% 60% at 80% -10%, #14224a 0%, rgba(10, 16, 36, 0) 60%), var(--pe-bg);
+    color: var(--pe-ink);
+    font-family: var(--pe-font);
+    font-size: 15px;
+    line-height: 1.7;
+    overflow: hidden;
+}
+.pe-root *, .pe-root *::before, .pe-root *::after { box-sizing: border-box; }
+.pe-root a { color: inherit; text-decoration: none; }
+.pe-root p { margin: 0; }
+.pe-root ul, .pe-root ol, .pe-root dl { margin: 0; padding: 0; list-style: none; }
+.pe-root h1, .pe-root h2, .pe-root h3 { margin: 0; font-family: var(--pe-display); font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; }
+.pe-root button { font: inherit; color: inherit; cursor: pointer; }
+.pe-root img { display: block; max-width: 100%; }
+.pe-root bdi, .pe-root [dir="ltr"] { font-variant-numeric: tabular-nums; }
+.pe-root :focus-visible { outline: 2px solid var(--pe-cyan); outline-offset: 3px; }
+.pe-main { display: block; }
+.pe-page { padding: 0 0 10px; }
+.pe-narrow { padding-inline: clamp(16px, 4vw, 34px); padding-block: 18px 8px; }
+.pe-shell { padding-inline: clamp(16px, 4vw, 34px); }
+
+/* ============ type ============ */
+.pe-h1 { font-size: clamp(30px, 5vw, 56px); line-height: 1.06; letter-spacing: -0.025em; }
+.pe-h1-sm { font-size: clamp(23px, 3.2vw, 34px); line-height: 1.15; letter-spacing: -0.02em; }
+.pe-h2 { font-size: clamp(20px, 2.5vw, 28px); letter-spacing: -0.02em; }
+.pe-h2-sm { font-size: clamp(18px, 2.1vw, 23px); }
+.pe-h3 { font-size: 16.5px; margin-block: 22px 10px; }
+.pe-h2-bar { position: relative; padding-inline-start: 14px; }
+.pe-h2-bar::before { content: ""; position: absolute; inset-inline-start: 0; top: 50%; transform: translateY(-50%); width: 4px; height: 1.05em; border-radius: 3px; background: var(--pe-red); }
+.pe-kicker { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--pe-cyan); font-weight: 700; margin-bottom: 6px; }
+.pe-sub { color: var(--pe-ink2); font-size: 14.5px; max-width: 62ch; }
+.pe-lead { color: var(--pe-ink2); font-size: clamp(15px, 1.6vw, 17px); max-width: 58ch; }
+.pe-lead-sm { color: var(--pe-ink2); font-size: 15px; max-width: 66ch; margin-block: 8px 18px; }
+.pe-note { color: var(--pe-ink3); font-size: 13px; margin-block: 18px 0; line-height: 1.7; }
+.pe-note-in { margin-block: 12px 0; }
+.pe-link-arrow { display: inline-flex; align-items: center; gap: 8px; color: var(--pe-ink); font-weight: 700; font-size: 13.5px; white-space: nowrap; padding: 8px 14px; border: 1px solid var(--pe-line); border-radius: 999px; transition: border-color var(--mv-fast), color var(--mv-fast), background var(--mv-fast); }
+.pe-link-arrow svg { color: var(--pe-red2); transition: transform var(--mv-fast); }
+.pe-link-arrow:hover { border-color: var(--pe-line2); background: rgba(255, 255, 255, 0.04); }
+.pe-link-arrow:hover svg { transform: translateX(-4px); }
+.pe-linkbtn { background: none; border: 0; padding: 0; color: var(--pe-ink2); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--pe-line2); }
+.pe-linkbtn:hover { color: var(--pe-ink); }
+.pe-center { display: block; text-align: center; margin-top: 12px; }
+
+/* ============ buttons ============ */
+.pe-btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 46px; padding: 0 22px; border-radius: 999px; border: 1px solid transparent; font-weight: 700; font-size: 14.5px; transition: transform var(--mv-fast), background var(--mv-fast), border-color var(--mv-fast), box-shadow var(--mv-fast), color var(--mv-fast); }
+.pe-btn-primary, .pe-btn-red { background: linear-gradient(180deg, #f02a3c, var(--pe-red)); color: #fff; box-shadow: 0 10px 26px -12px rgba(225, 29, 46, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.18); }
+.pe-btn-primary:hover, .pe-btn-red:hover { transform: translateY(-1px); box-shadow: 0 14px 30px -12px rgba(255, 51, 71, 1), inset 0 1px 0 rgba(255, 255, 255, 0.22); }
+.pe-btn-soft { background: var(--pe-panel2); color: var(--pe-ink); border-color: var(--pe-line); }
+.pe-btn-soft:hover { border-color: var(--pe-line2); background: #142244; }
+.pe-btn-ghost { background: rgba(255, 255, 255, 0.03); color: var(--pe-ink); border-color: var(--pe-line2); }
+.pe-btn-ghost:hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.3); }
+.pe-btn-block { width: 100%; }
+.pe-btn.is-off { opacity: 0.5; pointer-events: none; }
+.pe-btn-wa { background: #17a34a; color: #fff; border-color: transparent; }
+.pe-btn-wa:hover { background: #1cb857; }
+.pe-btn-added { background: rgba(47, 208, 127, 0.14); color: #7ff0b4; border-color: rgba(47, 208, 127, 0.4); }

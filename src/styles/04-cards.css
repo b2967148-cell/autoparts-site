@@ -1,0 +1,38 @@
+/* Product grid and cards, vehicle picker. */
+/* ============ product grid + cards ============ */
+.pe-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }
+.pe-card { display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; background: linear-gradient(180deg, #0d1733, #0a1024); border: 1px solid var(--pe-line); transition: transform var(--mv-fast), border-color var(--mv-fast), box-shadow var(--mv-fast); }
+.pe-card:hover { transform: translateY(-3px); border-color: rgba(89, 194, 255, 0.45); box-shadow: 0 20px 36px -24px rgba(47, 107, 255, 0.85); }
+.pe-card-media { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; background: #060b18; }
+.pe-card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--mv-base) var(--mv-ease); }
+.pe-card:hover .pe-card-media img { transform: scale(1.05); }
+.pe-card-shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(7, 12, 27, 0.55), rgba(7, 12, 27, 0) 55%); }
+.pe-card-oem { position: absolute; top: 8px; inset-inline-end: 8px; max-width: calc(100% - 16px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 3px 8px; border-radius: 999px; background: rgba(7, 12, 27, 0.78); border: 1px solid var(--pe-line2); font-size: 10.5px; color: #cfd8ea; direction: ltr; }
+.pe-badge-sale { position: absolute; bottom: 8px; inset-inline-start: 8px; padding: 3px 9px; border-radius: 999px; background: var(--pe-red); color: #fff; font-size: 10.5px; font-weight: 800; }
+.pe-card-body { display: flex; flex-direction: column; gap: 7px; padding: 12px; }
+.pe-card-name { font-size: 13.5px; font-weight: 700; line-height: 1.35; min-height: 2.7em; }
+.pe-card-name:hover { color: var(--pe-cyan); }
+.pe-card-meta { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--pe-ink3); }
+.pe-dot { width: 3px; height: 3px; border-radius: 50%; background: var(--pe-ink3); }
+.pe-card-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; margin-top: 2px; }
+.pe-price { font-size: 15px; font-weight: 800; font-family: var(--pe-display); line-height: 1.3; margin: 0; }
+.pe-price-old { font-size: 11px; color: var(--pe-ink3); text-decoration: line-through; line-height: 1.45; margin: 1px 0 0; }
+.pe-stock { display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; color: var(--pe-ink2); white-space: nowrap; }
+.pe-stock i { width: 6px; height: 6px; border-radius: 50%; background: var(--pe-green); }
+.pe-stock-low i { background: #f5b84b; }
+.pe-stock-out i { background: var(--pe-red2); }
+.pe-card-add { width: 100%; min-height: 38px; font-size: 12.5px; padding: 0 12px; margin-top: 4px; }
+
+/* ============ vehicle picker ============ */
+.pe-picker { border-radius: 18px; border: 1px solid var(--pe-line); background: linear-gradient(180deg, #0d1733, #0a1024); padding: 16px; }
+.pe-picker-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.pe-pick { display: flex; flex-direction: column; gap: 6px; }
+.pe-pick > span { font-size: 11px; font-weight: 700; color: var(--pe-ink3); }
+.pe-pick select, .pe-select select { height: 42px; padding: 0 12px; border-radius: 11px; border: 1px solid var(--pe-line); background: #0a1330; color: var(--pe-ink); font: inherit; font-size: 13px; width: 100%; }
+.pe-pick select:disabled { opacity: 0.5; }
+.pe-picker-foot { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 14px; flex-wrap: wrap; }
+.pe-picker-count { font-size: 13px; color: var(--pe-ink2); }
+.pe-picker-count b { color: var(--pe-ink); font-size: 15px; }
+.pe-picker-saved { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 12px; color: #7ff0b4; }
+.pe-picker-section { padding-top: 26px; }
+.pe-picker-wrap { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 20px; align-items: center; border-radius: 20px; border: 1px solid var(--pe-line); background: radial-gradient(90% 120% at 12% 20%, rgba(47, 107, 255, 0.16), rgba(7, 12, 27, 0) 60%), #0a1024; padding: clamp(16px, 2.4vw, 26px); }

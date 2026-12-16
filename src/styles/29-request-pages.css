@@ -1,0 +1,44 @@
+/* Makes sourced to order. */
+/* ---------- makes sourced to order (request pages) ---------- */
+.pe-request-sec .pe-request-grid { list-style: none; margin: 26px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.pe-request-tile {
+    display: grid; grid-template-columns: 44px 1fr; grid-template-areas: 'mark name' 'mark note';
+    align-items: center; column-gap: 12px; row-gap: 2px; height: 100%;
+    padding: 16px 18px; border-radius: 16px; text-decoration: none;
+    background: linear-gradient(180deg, rgba(18, 40, 74, .72), rgba(9, 21, 40, .82));
+    border: 1px solid rgba(120, 160, 220, .16);
+    transition: border-color var(--mv-fast) var(--mv-ease), transform var(--mv-fast) var(--mv-ease), background var(--mv-fast) var(--mv-ease);
+}
+.pe-request-tile:hover, .pe-request-tile:focus-visible {
+    border-color: rgba(8, 124, 255, .55); transform: translateY(-2px);
+    background: linear-gradient(180deg, rgba(22, 48, 88, .85), rgba(10, 24, 46, .9));
+}
+.pe-request-mark { grid-area: mark; display: grid; place-items: center; width: 62px; height: 62px; border-radius: 14px; background: rgba(8, 18, 34, .8); color: #eef3ff; }
+.pe-request-mark svg { max-width: 44px; max-height: 44px; filter: brightness(1.55) saturate(.85); }
+.pe-request-name { grid-area: name; color: #fff; font-weight: 700; font-size: 15px; }
+.pe-request-note { grid-area: note; color: var(--pe-ink2); font-size: 12.5px; line-height: 1.5; }
+
+.pe-req-hero { display: grid; grid-template-columns: 96px 1fr; gap: 22px; align-items: start; margin: 22px 0 30px; }
+.pe-req-mark { display: grid; place-items: center; width: 96px; height: 96px; border-radius: 22px; background: linear-gradient(180deg, rgba(20, 44, 80, .8), rgba(8, 18, 34, .9)); border: 1px solid rgba(120, 160, 220, .18); color: #e8f0ff; }
+.pe-req-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.pe-req-actions .pe-btn-wa { flex: 1 1 260px; }
+.pe-req-steps { list-style: none; margin: 0 0 26px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.pe-req-steps li { position: relative; padding: 18px 18px 16px; border-radius: 16px; background: rgba(12, 26, 48, .72); border: 1px solid rgba(120, 160, 220, .14); }
+.pe-req-step-n { display: inline-grid; place-items: center; width: 26px; height: 26px; margin-bottom: 10px; border-radius: 50%; background: var(--pe-red); color: #fff; font-size: 13px; font-weight: 700; }
+.pe-req-steps b { display: block; color: #fff; margin-bottom: 6px; }
+.pe-req-steps p { margin: 0; color: var(--pe-ink2); font-size: 14px; line-height: 1.7; }
+.pe-req-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 22px; }
+.pe-req-facts > div { padding: 18px; border-radius: 16px; background: rgba(8, 18, 34, .6); border: 1px solid rgba(120, 160, 220, .12); }
+.pe-req-facts p { margin: 8px 0 0; color: var(--pe-ink2); font-size: 14px; line-height: 1.7; }
+.pe-req-phone { color: #fff !important; font-weight: 700; font-size: 17px !important; letter-spacing: .01em; }
+
+@media (max-width: 900px) {
+    .pe-request-sec .pe-request-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pe-req-steps { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+    .pe-request-sec .pe-request-grid { grid-template-columns: 1fr; }
+    .pe-req-hero { grid-template-columns: 1fr; gap: 14px; }
+    .pe-req-mark { width: 72px; height: 72px; border-radius: 18px; }
+    .pe-req-facts { grid-template-columns: 1fr; }
+}

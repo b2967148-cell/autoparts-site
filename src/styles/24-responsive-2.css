@@ -1,0 +1,67 @@
+/* Second pass: responsive rules, grid and image fixes, compact viewers. */
+/* ---------- responsive ---------- */
+@media (max-width: 1120px) {
+    .pe-explorer { grid-template-columns: 190px minmax(0, 1fr); }
+    .pe-explorer-panel { grid-column: 1 / -1; }
+}
+@media (max-width: 1000px) {
+    .pe-cats-edit { grid-template-columns: 1fr; }
+    .pe-catcard-lg { aspect-ratio: 16 / 10; }
+    .pe-yourcar, .pe-teaser { grid-template-columns: 1fr; }
+    .pe-hero { grid-template-columns: 1fr; }
+    .pe-hero-stage { order: -1; }
+    .pe3d { height: clamp(260px, 52vw, 360px); }
+}
+@media (max-width: 900px) {
+}
+@media (max-width: 720px) {
+    .pe-burger { display: flex; }
+    .pe-nav { display: none; }
+    .pe-support { display: none; }
+    .pe-vehchip span { max-width: 84px; }
+    .pe-explorer { grid-template-columns: minmax(0, 1fr); }
+    .pe-explorer-rail ul { flex-direction: column; gap: 4px; padding-bottom: 0; }
+    .pe-explorer-rail button { white-space: normal; }
+    .pe-compare { grid-template-columns: 1fr; }
+    .pe-compare-rows div { grid-template-columns: 1fr; gap: 2px; }
+    .pe-compare-rows dd::before { content: attr(data-col); }
+    .pe-yourcar-grid { grid-template-columns: 1fr 1fr; }
+    .pe-homesearch { margin-inline: 16px; padding: 12px; }
+    .pe-brandlist { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 420px) {
+    .pe-lang { padding: 6px 8px; font-size: 11px; }
+    .pe-lang i { display: none; }
+    .pe-yourcar-grid { grid-template-columns: 1fr; }
+}
+
+/* ---------- pass 2 fixes: grids, images, brand list, search width ---------- */
+.pe3d { background-size: contain; background-repeat: no-repeat; background-position: center; }
+.pe3d-fallback img { max-width: min(100%, 420px); max-height: 52%; object-fit: contain; border-radius: 12px; opacity: 0.9; }
+.pe-media-big img { height: auto; }
+.pe-yourcar-empty img { height: auto; }
+.pe-brandlist a { flex-wrap: nowrap; }
+.pe-brandlist-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.pe-brandlist-count { white-space: nowrap; flex: 0 0 auto; }
+.pe-header .pe-search { max-width: 400px; flex: 1 1 240px; }
+.pe-cards-fill { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (min-width: 1000px) {
+    .pe-grid, .pe-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 999px) and (min-width: 721px) {
+    .pe-grid, .pe-grid-4 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+    .pe-grid, .pe-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pe-header .pe-search { max-width: none; }
+}
+
+/* compact viewers: dots only, label on hover or when selected */
+
+@media (max-width: 560px) {
+    .pe-menu-wide .pe-search { display: none; }
+}
+.pe-meta-part { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.pe-card-foot > div { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+.pe-card-foot .pe-price-old { margin: 0; line-height: 1.4; }
+@media (max-width: 560px) { .pe-mobile-search { display: none; } }
