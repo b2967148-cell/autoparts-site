@@ -1,0 +1,10 @@
+# AutoParts
+User-agent: *
+Allow: /
+Disallow: /*?p=%2Fcart
+Disallow: /*?p=%2Fcheckout
+Disallow: /*?p=%2Forder
+
+# The domain in src/site.config.json is still the placeholder, so the sitemap is
+# intentionally not advertised here. Set the real origin, re-run
+# src/scripts/make-sitemap.mjs, and this line appears automatically.

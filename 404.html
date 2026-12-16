@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AutoParts — صفحة غير موجودة</title>
+<meta name="robots" content="noindex">
+<script>
+/* GitHub Pages serves this file for any path it does not find on disk, and the
+   address bar keeps the requested path. The app is a memory router, so the path
+   is handed to index.html as ?p=<route> and the app opens that page. If the
+   route does not exist, the app shows its own "not found" page.
+   The site root is "/" for a user site, or "/<repo>/" for a project site; the
+   first candidate that answers with index.html wins. */
+(function () {
+  var seg = location.pathname.split('/')[1] || '';
+  var candidates = seg ? ['/' + seg + '/', '/'] : ['/'];
+  function routeFor(root) {
+    var p = location.pathname;
+    if (root !== '/' && p.indexOf(root) === 0) p = '/' + p.slice(root.length);
+    return p.charAt(0) === '/' ? p : '/' + p;
+  }
+  var i = 0;
+  function next() {
+    if (i >= candidates.length) { location.replace('/'); return; }
+    var root = candidates[i++];
+    fetch(root + 'index.html', { method: 'HEAD' })
+      .then(function (r) {
+        if (!r.ok) { next(); return; }
+        location.replace(root + '?p=' + encodeURIComponent(routeFor(root)));
+      })
+      .catch(next);
+  }
+  next();
+})();
+</script>
+<noscript><p style="font-family:system-ui,sans-serif;padding:0 24px">Enable JavaScript, or open the site root in the address bar.</p></noscript>
+</head>
+<body>
+<p style="font-family:system-ui,sans-serif;padding:24px">AutoParts — returning to the store…</p>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AutoParts — قطع غيار السيارات الأصلية والبديلة في مصر</title>
+<meta name="description" content="قطع غيار أصلية وما يعادلها لموديلات السوق المصري: كتالوج بالموديل والسنة، خريطة محرك ثلاثية الأبعاد، أسعار بالجنيه المصري، توصيل لكل المحافظات، استرجاع خلال 14 يوم، ودعم على واتساب.">
+<meta name="theme-color" content="#070c18">
+<meta property="og:title" content="AutoParts — قطع غيار السيارات الأصلية والبديلة في مصر">
+<meta property="og:description" content="قطع غيار أصلية وما يعادلها لموديلات السوق المصري: كتالوج بالموديل والسنة، خريطة محرك ثلاثية الأبعاد، أسعار بالجنيه المصري، توصيل لكل المحافظات، استرجاع خلال 14 يوم، ودعم على واتساب.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="main.css">
+<script>
+/* Static-host adapter for the bundle.
+   The app is a memory router: it asks the host for a starting route and reports
+   every route change back to the host. Here the route lives in the query string
+   (?p=/en/p/tiel-faramel-amami) so a deep link survives on a static host, where
+   a real path like /en/p/... has no file behind it. 404.html forwards unknown
+   paths into this same form. */
+(function () {
+  var root = location.pathname.replace(/[^/]*$/, '');   /* "/" or "/repo/" */
+  function readRoute() {
+    var m = /[?&]p=([^&]*)/.exec(location.search);
+    if (!m) return '/';
+    try { var r = decodeURIComponent(m[1].replace(/\+/g, ' ')); } catch (e) { return '/'; }
+    return r.charAt(0) === '/' ? r : '/' + r;
+  }
+  function urlFor(route) { return root + '?p=' + encodeURIComponent(route); }
+  var current = readRoute();
+  window.instinctFile = {
+    initialRoute: current,
+    route: function (route) {
+      if (typeof route !== 'string' || route.charAt(0) !== '/') return;
+      try {
+        if (route === current) {
+          if (location.pathname + location.search !== urlFor(route)) {
+            history.replaceState(null, '', urlFor(route));
+          }
+          return;
+        }
+        current = route;
+        history.pushState(null, '', urlFor(route));
+      } catch (e) { /* history blocked: the site still works, the URL just stays put */ }
+    }
+  };
+  window.addEventListener('popstate', function () {
+    current = readRoute();
+    window.dispatchEvent(new CustomEvent('instinct-route', { detail: current }));
+  });
+})();
+</script>
+<script src="main.js" defer></script>
+</head>
+<body>
+<div id="root"></div>
+</body>
+</html>
