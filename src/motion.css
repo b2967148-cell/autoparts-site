@@ -1,0 +1,224 @@
+/* ==========================================================================
+   MOTION — the only file that defines how anything moves.
+   Every animation on every route reads these tokens. No component sets its
+   own duration, easing or distance; if a rule needs to move something it
+   uses a var from the block below.
+
+   durations   fast 140 ms  (state feedback: hover, press, toggle)
+               base 320 ms  (small entrances, dropdowns, drawer)
+               slow 560 ms  (sections and page entrances)
+   easings     one standard ease for entrances, one ease for exits
+   distances   --mv-d1 8px for micro elements, --mv-d2 24px for sections
+   stagger     --mv-step 60 ms between siblings of a grid or list
+
+   Only transform and opacity animate. Everything stops dead, and stays
+   fully visible, under prefers-reduced-motion.
+   ========================================================================== */
+
+:root {
+    --mv-fast: 140ms;
+    --mv-base: 320ms;
+    --mv-slow: 560ms;
+
+    --mv-ease: cubic-bezier(0.22, 0.61, 0.36, 1);   /* standard: entrances */
+    --mv-ease-out: cubic-bezier(0.4, 0, 1, 1);      /* exits */
+
+    --mv-d1: 8px;    /* micro elements */
+    --mv-d2: 24px;   /* sections */
+    --mv-step: 60ms; /* stagger between siblings */
+}
+
+/* ---------- scroll progress ---------- */
+.pe-progress {
+    position: fixed; top: 0; inset-inline: 0; height: 2px; z-index: 90;
+    background: linear-gradient(90deg, var(--pe-red), #ff6b7d);
+    transform: scaleX(0); transform-origin: 0 50%; pointer-events: none;
+}
+[data-lang="ar"] .pe-progress { transform-origin: 100% 50%; }
+
+/* ---------- reveal primitives ----------
+   Only an element the script has tagged is ever hidden, so a page with no
+   script, or a script that fails, is fully visible. */
+[data-mv="1"] {
+    opacity: 0;
+    transform: translate3d(0, var(--mv-d1), 0);
+    transition: opacity var(--mv-base) var(--mv-ease) var(--mv-d, 0ms),
+                transform var(--mv-base) var(--mv-ease) var(--mv-d, 0ms);
+}
+[data-mv="1"].mv-lg {
+    transform: translate3d(0, var(--mv-d2), 0);
+    transition-duration: var(--mv-slow);
+}
+[data-mv="1"].mv-in { opacity: 1; transform: translate3d(0, 0, 0); }
+
+/* ---------- route change: every route enters the same way ---------- */
+.pe-route { animation: mv-route var(--mv-base) var(--mv-ease) both; }
+@keyframes mv-route {
+    from { opacity: 0; transform: translate3d(0, var(--mv-d1), 0); }
+    to { opacity: 1; transform: none; }
+}
+
+/* ---------- hero artwork settles once on load ---------- */
+.pe-hero3-media img, .pe-hero3-m { animation: mv-hero var(--mv-slow) var(--mv-ease) both; }
+@keyframes mv-hero {
+    from { opacity: 0; transform: scale(1.02); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* ---------- buttons: hover lift, press, sheen ---------- */
+.pe-btn {
+    transition: transform var(--mv-fast) var(--mv-ease),
+                background var(--mv-fast) var(--mv-ease),
+                border-color var(--mv-fast) var(--mv-ease),
+                box-shadow var(--mv-fast) var(--mv-ease),
+                color var(--mv-fast) var(--mv-ease);
+}
+.pe-btn:active, .pe-btn-primary:active, .pe-btn-red:active, .pe-btn-soft:active, .pe-btn-ghost:active {
+    transform: translateY(1px) scale(0.985);
+}
+.pe-hero3-hit { transition: transform var(--mv-fast) var(--mv-ease); overflow: hidden; }
+.pe-hero3-hit::after {
+    content: ""; position: absolute; inset: 0; border-radius: 12px; pointer-events: none;
+    background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.32) 48%, transparent 66%);
+    transform: translateX(-120%);
+    transition: transform var(--mv-slow) var(--mv-ease);
+}
+.pe-hero3-hit:hover::after { transform: translateX(120%); }
+
+/* ---------- header: sticky state, not a jump ---------- */
+.pe-header {
+    transition: background var(--mv-base) var(--mv-ease),
+                box-shadow var(--mv-base) var(--mv-ease),
+                border-color var(--mv-base) var(--mv-ease);
+}
+.pe-header .pe-header-inner { transition: padding var(--mv-base) var(--mv-ease); }
+.pe-header.is-tight { background: rgba(6, 10, 24, 0.97); box-shadow: 0 10px 30px -22px rgba(0, 0, 0, 0.9); }
+.pe-header.is-tight .pe-header-inner { padding-top: 6px; padding-bottom: 6px; }
+
+/* ---------- nav links: hover, focus, press ---------- */
+.pe-nav > a, .pe-nav-drop > button, .pe-menu a, .pe-mobile a, .pe-actions a, .pe-burger {
+    transition: color var(--mv-fast) var(--mv-ease),
+                background var(--mv-fast) var(--mv-ease),
+                border-color var(--mv-fast) var(--mv-ease),
+                transform var(--mv-fast) var(--mv-ease);
+}
+.pe-nav > a:active, .pe-nav-drop > button:active, .pe-actions a:active, .pe-burger:active { transform: scale(0.97); }
+.pe-nav a:focus-visible, .pe-nav-drop > button:focus-visible, .pe-menu a:focus-visible,
+.pe-btn:focus-visible, .pe-card a:focus-visible, .pe-cartbtn:focus-visible, .pe-burger:focus-visible {
+    outline: 2px solid var(--pe-cyan);
+    outline-offset: 2px;
+}
+
+/* ---------- desktop dropdown and mega menu: open and close ---------- */
+.pe-nav-drop > button svg { transition: transform var(--mv-fast) var(--mv-ease); }
+.pe-nav-drop.is-open > button svg { transform: rotate(180deg); }
+
+.pe-menu {
+    display: block;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate3d(0, calc(var(--mv-d1) * -1), 0);
+    transition: opacity var(--mv-base) var(--mv-ease),
+                transform var(--mv-base) var(--mv-ease),
+                visibility 0s linear var(--mv-base);
+}
+.pe-nav-drop.is-open .pe-menu {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate3d(0, 0, 0);
+    transition-delay: 0s, 0s, 0s;
+}
+
+/* ---------- mobile drawer: slides, with a fading backdrop ---------- */
+.pe-mobile-backdrop {
+    position: fixed; inset: 0; z-index: 25;
+    background: rgba(3, 7, 18, 0.62);
+    opacity: 0; pointer-events: none;
+    transition: opacity var(--mv-base) var(--mv-ease);
+}
+.pe-mobile-backdrop.is-open { opacity: 1; pointer-events: auto; }
+
+.pe-mobile {
+    position: fixed; top: var(--pe-header-h, 60px); inset-inline: 0; z-index: 26;
+    max-height: 100dvh; overflow-y: auto;
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transform: translate3d(0, calc(var(--mv-d2) * -1), 0);
+    transition: opacity var(--mv-base) var(--mv-ease),
+                transform var(--mv-base) var(--mv-ease),
+                visibility 0s linear var(--mv-base);
+}
+.pe-mobile.is-open {
+    opacity: 1; visibility: visible; pointer-events: auto;
+    transform: translate3d(0, 0, 0);
+    transition-delay: 0s, 0s, 0s;
+}
+
+/* ---------- search field focus ---------- */
+.pe-search { transition: border-color var(--mv-fast) var(--mv-ease), box-shadow var(--mv-fast) var(--mv-ease), background var(--mv-fast) var(--mv-ease); }
+.pe-search:focus-within {
+    border-color: rgba(89, 194, 255, 0.55);
+    box-shadow: 0 0 0 3px rgba(89, 194, 255, 0.14);
+}
+
+/* ---------- brand strip ---------- */
+.pe-brandrow li a { transition: transform var(--mv-base) var(--mv-ease), border-color var(--mv-base) var(--mv-ease); }
+.pe-brandrow li a:hover svg, .pe-brandrow li a:hover img { filter: brightness(1.35); }
+.pe-brandrow svg, .pe-brandrow img { transition: filter var(--mv-base) var(--mv-ease), transform var(--mv-base) var(--mv-ease); }
+.pe-brandrow li a:hover svg, .pe-brandrow li a:hover img { transform: translateY(-2px); }
+
+/* ---------- category tiles ---------- */
+.pe-cattile img { transition: transform var(--mv-slow) var(--mv-ease); }
+.pe-cattile:hover img { transform: scale(1.04); }
+.pe-cattile-name { transition: transform var(--mv-base) var(--mv-ease); }
+.pe-cattile:hover .pe-cattile-name { transform: translateY(calc(var(--mv-d1) * -0.5)); }
+
+/* ---------- compatibility banner: check draws in ---------- */
+.pe-compat svg .pe-check-path, .pe-compat .pe-check path {
+    stroke-dasharray: 26; stroke-dashoffset: 26;
+    transition: stroke-dashoffset var(--mv-slow) var(--mv-ease) var(--mv-step);
+}
+.pe-compat.mv-in svg .pe-check-path, .pe-compat.mv-in .pe-check path { stroke-dashoffset: 0; }
+
+/* ---------- product cards ---------- */
+.pe-card { transition: transform var(--mv-base) var(--mv-ease), border-color var(--mv-base) var(--mv-ease), box-shadow var(--mv-base) var(--mv-ease); }
+.pe-card:hover { transform: translateY(-4px); }
+.pe-card-media img { transition: transform var(--mv-slow) var(--mv-ease); }
+.pe-card .pe-card-add { transition: transform var(--mv-fast) var(--mv-ease), background var(--mv-fast) var(--mv-ease), color var(--mv-fast) var(--mv-ease); }
+.pe-card .pe-card-add:active { transform: scale(0.98); }
+.pe-card .pe-btn-added { animation: mv-tick var(--mv-base) var(--mv-ease); }
+@keyframes mv-tick { 0% { transform: scale(1); } 45% { transform: scale(1.04); } 100% { transform: scale(1); } }
+.pe-card-wish { transition: transform var(--mv-fast) var(--mv-ease), color var(--mv-fast) var(--mv-ease), border-color var(--mv-fast) var(--mv-ease), background var(--mv-fast) var(--mv-ease); }
+.pe-card-wish:active { transform: scale(0.9); }
+
+/* ---------- header cart badge pop ---------- */
+.pe-cartcount { transition: transform var(--mv-fast) var(--mv-ease); }
+.pe-cartcount.is-pop { animation: mv-pop var(--mv-base) var(--mv-ease); }
+@keyframes mv-pop {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.45); }
+    100% { transform: scale(1); }
+}
+
+/* ---------- section headings: eyebrow rule wipes in ---------- */
+.pe-sechead .pe-kicker::after {
+    content: ""; display: block; height: 2px; margin-top: 6px; background: var(--pe-red);
+    transform: scaleX(0); transform-origin: 100% 50%;
+    transition: transform var(--mv-slow) var(--mv-ease) var(--mv-step);
+}
+[data-lang="ar"] .pe-sechead .pe-kicker::after { transform-origin: 0 50%; }
+.pe-sechead.mv-in .pe-kicker::after { transform: scaleX(1); }
+.pe-h2-bar::before { transition: transform var(--mv-slow) var(--mv-ease); }
+
+/* ---------- everything above stops here ---------- */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 1ms !important; animation-delay: 0ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 1ms !important; transition-delay: 0ms !important;
+        scroll-behavior: auto !important;
+    }
+    [data-mv="1"] { opacity: 1 !important; transform: none !important; }
+    .pe-hero3-hit::after, .pe-progress { display: none !important; }
+}
