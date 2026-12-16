@@ -1,8 +1,0 @@
-# AutoParts
-User-agent: *
-Allow: /
-Disallow: /*?p=%2Fcart
-Disallow: /*?p=%2Fcheckout
-Disallow: /*?p=%2Forder
-
-Sitemap: https://b2967148-cell.github.io/autoparts-site/sitemap.xml
