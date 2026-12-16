@@ -1,0 +1,24 @@
+{
+  "name": "autoparts-storefront",
+  "private": true,
+  "version": "1.0.0",
+  "description": "AutoParts storefront source. The bundle is produced by the hosted build service; this file exists for the checks and the build helpers.",
+  "type": "module",
+  "scripts": {
+    "check": "node src/scripts/check.mjs",
+    "regression": "node src/scripts/regression.mjs",
+    "sitemap": "node src/scripts/make-sitemap.mjs"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0",
+    "esbuild": "^0.28.0",
+    "eslint": "^10.0.0",
+    "eslint-plugin-react-hooks": "^5.0.0",
+    "globals": "^16.0.0",
+    "puppeteer-core": "^24.0.0",
+    "typescript": "^5.7.0"
+  }
+}
